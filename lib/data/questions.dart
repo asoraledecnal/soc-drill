@@ -1,0 +1,442 @@
+import '../models.dart';
+
+const _net = 'Network security';
+const _att = 'Threats and attacks';
+const _cry = 'Cryptography';
+const _iam = 'Identity and access';
+const _ir = 'Logs and response';
+
+const quizTopics = [_net, _att, _cry, _iam, _ir];
+
+// The first option is always the right one. The screen shuffles them.
+const questions = <Question>[
+  // Network security
+  Question(
+    'n01',
+    _net,
+    'Which port does HTTPS use by default?',
+    ['443', '80', '22', '8443'],
+    'HTTPS uses TCP 443. Port 80 is plain HTTP, 22 is SSH, and 8443 is only a common alternative.',
+  ),
+  Question(
+    'n02',
+    _net,
+    'What does a stateful firewall track that a simple packet filter does not?',
+    [
+      'The state of each connection',
+      'The user name of each sender',
+      'The contents of encrypted files',
+      'The physical location of a host',
+    ],
+    'It remembers open connections, so replies to allowed traffic pass and unexpected packets are dropped.',
+  ),
+  Question(
+    'n03',
+    _net,
+    'Which packets open a TCP connection, in order?',
+    [
+      'SYN, SYN-ACK, ACK',
+      'ACK, SYN, FIN',
+      'SYN, ACK, RST',
+      'SYN-ACK, SYN, ACK',
+    ],
+    'The three-way handshake is SYN, SYN-ACK, ACK. Many SYN packets with no final ACK can mean a scan or a SYN flood.',
+  ),
+  Question(
+    'n04',
+    _net,
+    'What is the main security benefit of network segmentation?',
+    [
+      'It limits how far an attacker can move',
+      'It makes passwords longer',
+      'It removes the need for patches',
+      'It encrypts all traffic',
+    ],
+    'If one zone is breached, the walls between zones slow lateral movement and reduce the damage.',
+  ),
+  Question(
+    'n05',
+    _net,
+    'What can an IPS do that an IDS normally does not?',
+    [
+      'Block traffic as it passes',
+      'Write alerts',
+      'Read packet headers',
+      'Match signatures',
+    ],
+    'Both detect. A prevention system sits in the traffic path and can stop it. A detection system only reports.',
+  ),
+  Question(
+    'n06',
+    _net,
+    'What usually goes in a DMZ?',
+    [
+      'Servers the internet must reach',
+      'Domain controllers',
+      'Payroll databases',
+      'Employee laptops',
+    ],
+    'A DMZ separates public servers from the internal network, so a breached web server does not give direct access inside.',
+  ),
+  Question(
+    'n07',
+    _net,
+    'An attacker links their MAC address to the gateway IP on a local network. What is this?',
+    ['ARP spoofing', 'DNS tunneling', 'SQL injection', 'Port knocking'],
+    'ARP has no authentication, so a fake reply can redirect local traffic through the attacker. Dynamic ARP inspection helps stop it.',
+  ),
+  Question(
+    'n08',
+    _net,
+    'Which is the safest replacement for Telnet?',
+    ['SSH', 'FTP', 'TFTP', 'HTTP'],
+    'Telnet sends everything in plain text, passwords included. SSH encrypts the session and verifies the server.',
+  ),
+  // Threats and attacks
+  Question(
+    'a01',
+    _att,
+    'What makes spear phishing different from ordinary phishing?',
+    [
+      'It targets a specific person or group',
+      'It only uses phone calls',
+      'It never uses links',
+      'It needs physical access',
+    ],
+    'Spear phishing uses details about the target to look believable. Ordinary phishing is sent widely.',
+  ),
+  Question(
+    'a02',
+    _att,
+    'Which defense best stops SQL injection?',
+    [
+      'Parameterized queries',
+      'Longer table names',
+      'Hiding error pages',
+      'A faster database',
+    ],
+    'Parameters keep user input as data, so it can never become part of the SQL command. Hiding errors only makes the bug harder to see.',
+  ),
+  Question(
+    'a03',
+    _att,
+    'A script saved in a comment runs in the browser of everyone who views the page. What is it?',
+    [
+      'Stored cross-site scripting',
+      'Cross-site request forgery',
+      'Buffer overflow',
+      'Directory traversal',
+    ],
+    'The script is stored on the server and served to each visitor. Output encoding and a content security policy reduce the risk.',
+  ),
+  Question(
+    'a04',
+    _att,
+    'What is a zero-day vulnerability?',
+    [
+      'A flaw with no fix available yet',
+      'A flaw found on the first day of the month',
+      'A bug that causes no damage',
+      'A flaw older than one year',
+    ],
+    'Defenders have had zero days to patch it. Layered defenses and behavior-based detection help until a fix exists.',
+  ),
+  Question(
+    'a05',
+    _att,
+    'How does a worm differ from a virus?',
+    [
+      'It spreads by itself',
+      'It only infects phones',
+      'It always encrypts files',
+      'It needs a user to open a file',
+    ],
+    'A virus attaches to a file and needs someone to run it. A worm spreads across networks with no help.',
+  ),
+  Question(
+    'a06',
+    _att,
+    'What does "living off the land" mean?',
+    [
+      'Using tools already on the system',
+      'Attacking farms and utilities',
+      'Working only at night',
+      'Stealing hardware',
+    ],
+    'Attackers use trusted tools such as PowerShell to blend in. Watch how tools are used, not just which files exist.',
+  ),
+  Question(
+    'a07',
+    _att,
+    'An attacker enters a building by walking in behind an employee. What is this?',
+    ['Tailgating', 'Vishing', 'Pharming', 'Shoulder surfing'],
+    'Tailgating beats door controls by using politeness. Shoulder surfing is watching someone type.',
+  ),
+  Question(
+    'a08',
+    _att,
+    'A trusted software update carries malware to all its customers. What is this?',
+    [
+      'A supply chain attack',
+      'A replay attack',
+      'A brute force attack',
+      'A downgrade attack',
+    ],
+    'The attacker breaches one supplier to reach many targets. A valid signature does not prove that the build was clean.',
+  ),
+  // Cryptography
+  Question(
+    'c01',
+    _cry,
+    'Which one is a symmetric cipher?',
+    ['AES', 'RSA', 'SHA-256', 'Diffie-Hellman'],
+    'AES uses one shared key to encrypt and decrypt. RSA uses a key pair, SHA-256 is a hash, and Diffie-Hellman agrees on a key.',
+  ),
+  Question(
+    'c02',
+    _cry,
+    'What does a hash give you that encryption does not?',
+    [
+      'A one-way result you cannot decrypt',
+      'A way to recover the original with a key',
+      'A smaller key pair',
+      'Secret network traffic',
+    ],
+    'Encryption is reversible with the key. A hash is one way, which makes it useful for integrity checks.',
+  ),
+  Question(
+    'c03',
+    _cry,
+    'Why add a salt before hashing a password?',
+    [
+      'So equal passwords get different hashes',
+      'So the password can be recovered',
+      'So login is faster',
+      'So the hash is shorter',
+    ],
+    'A unique salt defeats precomputed tables and hides which users share a password. The salt itself does not need to be secret.',
+  ),
+  Question(
+    'c04',
+    _cry,
+    'Which algorithm is a good choice for storing passwords?',
+    ['Argon2id', 'MD5', 'SHA-1', 'Base64'],
+    'Argon2id is slow and memory-heavy on purpose, so guessing costs more. MD5 and SHA-1 are fast and broken, and Base64 is only encoding.',
+  ),
+  Question(
+    'c05',
+    _cry,
+    'You want to send a secret to Ana with public key cryptography. Which key encrypts it?',
+    [
+      "Ana's public key",
+      "Ana's private key",
+      'Your private key',
+      'Your public key',
+    ],
+    'Anyone can lock it with her public key, and only her private key opens it.',
+  ),
+  Question(
+    'c06',
+    _cry,
+    'Which key creates a digital signature?',
+    [
+      "The sender's private key",
+      "The sender's public key",
+      "The receiver's public key",
+      'A shared password',
+    ],
+    'Only the sender has that private key, so a valid signature proves the source. Anyone can check it with the public key.',
+  ),
+  Question(
+    'c07',
+    _cry,
+    'What does a TLS certificate prove?',
+    [
+      'That a public key belongs to that domain name',
+      'That the website is honest',
+      'That the site has no malware',
+      'That the server is patched',
+    ],
+    'A certificate ties a key to a name. Phishing sites can have valid certificates too, so the padlock does not mean safe.',
+  ),
+  Question(
+    'c08',
+    _cry,
+    'What does forward secrecy protect?',
+    [
+      'Past sessions, if the server key leaks later',
+      'Files on a stolen laptop',
+      'Passwords in a database',
+      'Emails you have not written yet',
+    ],
+    'Each session uses a temporary key. Stealing the long-term key later does not unlock recorded traffic.',
+  ),
+  // Identity and access
+  Question('i01', _iam, 'What is least privilege?', [
+    'Giving only the access a task needs',
+    'Giving new staff no account',
+    'Sharing one admin account',
+    'Removing all admins',
+  ], 'Less access means less damage when an account is stolen or misused.'),
+  Question(
+    'i02',
+    _iam,
+    'Which pair is real multi-factor authentication?',
+    [
+      'Password and a hardware key',
+      'Password and a PIN',
+      'Two different passwords',
+      'Fingerprint and face scan',
+    ],
+    'Factors must be different types: something you know, have or are. A password and a PIN are both things you know.',
+  ),
+  Question(
+    'i03',
+    _iam,
+    'Authentication answers which question?',
+    [
+      'Who are you?',
+      'What are you allowed to do?',
+      'What did you do?',
+      'Where is the server?',
+    ],
+    'Authentication proves identity. Authorization decides access, and accounting records actions.',
+  ),
+  Question(
+    'i04',
+    _iam,
+    'Which MFA method resists phishing best?',
+    [
+      'A FIDO2 security key or passkey',
+      'An SMS code',
+      'An emailed code',
+      'A push prompt',
+    ],
+    'FIDO2 checks the real site address, so a fake site gets nothing useful. Codes and prompts can be relayed by an attacker.',
+  ),
+  Question(
+    'i05',
+    _iam,
+    'Access is based on job, such as "nurse" or "cashier". Which model is this?',
+    [
+      'Role-based access control',
+      'Mandatory access control',
+      'Discretionary access control',
+      'Rule-based firewalling',
+    ],
+    'RBAC gives permissions to roles and people to roles. It makes job changes easier to manage.',
+  ),
+  Question(
+    'i06',
+    _iam,
+    'Someone moves from Finance to Marketing but keeps their Finance access. What is this called?',
+    ['Privilege creep', 'Privilege escalation', 'Pass the hash', 'Federation'],
+    'Old access piles up when nobody removes it. Regular access reviews catch it.',
+  ),
+  Question(
+    'i07',
+    _iam,
+    'What is credential stuffing?',
+    [
+      'Trying leaked passwords from one site on others',
+      'Guessing every possible password',
+      'Adding extra text to a password',
+      'Storing passwords in a browser',
+    ],
+    'It works because people reuse passwords. MFA and unique passwords stop most of it.',
+  ),
+  Question(
+    'i08',
+    _iam,
+    'One person can request a payment but another must approve it. Which control is this?',
+    ['Separation of duties', 'Single sign-on', 'Account lockout', 'Geofencing'],
+    'Splitting a sensitive task means one dishonest or hacked account is not enough.',
+  ),
+  // Logs and response
+  Question(
+    'r01',
+    _ir,
+    'Which Windows event ID records a failed logon?',
+    ['4625', '4624', '4688', '1102'],
+    '4625 is a failure, 4624 a success, 4688 a new process, and 1102 means the Security log was cleared.',
+  ),
+  Question(
+    'r02',
+    _ir,
+    'You confirm malware on one laptop. What usually comes first?',
+    [
+      'Contain it by isolating the laptop',
+      'Reinstall it right away',
+      'Write the final report',
+      'Announce it on social media',
+    ],
+    'Stop the spread first, then remove the cause and recover. Reinstalling too early destroys evidence.',
+  ),
+  Question(
+    'r03',
+    _ir,
+    'Which evidence should you collect first?',
+    ['Memory', 'Hard disk', 'Backup tapes', 'Printed documents'],
+    'Collect the most volatile data first. Memory disappears when the power goes, while disks and tapes remain.',
+  ),
+  Question(
+    'r04',
+    _ir,
+    'What does a SIEM mainly do?',
+    [
+      'Collects and correlates logs from many sources',
+      'Encrypts laptops',
+      'Replaces the firewall',
+      'Stores user passwords',
+    ],
+    'Its value is the correlation: small events from different systems can form one clear story.',
+  ),
+  Question(
+    'r05',
+    _ir,
+    'An attack happened but no alert fired. What is this?',
+    [
+      'A false negative',
+      'A false positive',
+      'A true positive',
+      'A true negative',
+    ],
+    'False negatives are the dangerous ones because nobody is looking. A false positive is an alert with no real attack.',
+  ),
+  Question(
+    'r06',
+    _ir,
+    'Why must all servers use the same time source?',
+    [
+      'So events line up in one timeline',
+      'So logs use less space',
+      'So users sign in faster',
+      'So alerts are louder',
+    ],
+    'If clocks differ, you cannot tell what happened first. NTP keeps them in step.',
+  ),
+  Question(
+    'r07',
+    _ir,
+    'What does chain of custody record?',
+    [
+      'Who handled the evidence, and when',
+      'Which user owns each file',
+      'Which servers depend on each other',
+      'Who approved the budget',
+    ],
+    'It shows that evidence was not changed. Gaps can make it unusable in court.',
+  ),
+  Question(
+    'r08',
+    _ir,
+    'What is the main goal of a lessons learned meeting?',
+    [
+      'Improve before the next incident',
+      'Find someone to blame',
+      'Delete old logs',
+      'Restore the servers',
+    ],
+    'Look at what worked and what did not, then assign fixes. Blame makes people hide the next problem.',
+  ),
+];
