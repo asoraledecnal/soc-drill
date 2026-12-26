@@ -4,6 +4,12 @@ Practice triaging security alerts and review core cybersecurity topics. One Flut
 
 Developed by Lance Edward Dela Rosa.
 
+**Website:** https://asoraledecnal.github.io/soc-drill/  
+**Android:** [download the APK](https://github.com/asoraledecnal/soc-drill/releases) (test version)  
+**Help:** [user guide](docs/user-guide.md)
+
+![SOC Drill on a phone-sized screen](docs/images/phone.png)
+
 - **20 alert drills:** read the log and context, then choose the verdict, severity, MITRE ATT&CK technique and next step.
 - **40 quiz questions:** network security, threats and attacks, cryptography, identity and access, logs and response.
 - **Spaced review:** missed items come back first. Right answers return after 1, 3, 7, 14, then 30 days.
@@ -27,6 +33,7 @@ Save pictures of the main screens: `SHOTS=/tmp/shots flutter test test/app_test.
 - `lib/store.dart`: progress and review schedule
 - `lib/screens/`: study, session and progress screens
 - `tool/make_icons.py`: draws the app icon
+- `docs/user-guide.md`: how to install and use the app
 - `docs/quality.md`: requirements, tests, metrics, risks and release steps
 
 Never change an item `id` after release, because saved progress uses it.
